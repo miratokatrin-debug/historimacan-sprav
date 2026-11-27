@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>МАКАН — Полная история · Издание с экзаменом</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;700&display=swap');
+
+:root{
+  --bg:#05070d; --ink:#eef2ff; --muted:#98a4c4; --faint:#5d6884;
+  --gold:#ffc65c; --gold2:#ffe3a6; --cyan:#4de3ff; --violet:#b06bff;
+  --red:#ff4d6d; --green:#4dff9e;
+  --line:rgba(160,180,255,.14); --glass:rgba(14,18,36,.66); --glass2:rgba(18,24,48,.85);
+  --maxw:1060px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.85;background:var(--bg);color:var(--ink);overflow-x:hidden}
+
+/* ===== фоновые слои ===== */
+.layer{position:fixed;inset:0;pointer-events:none}
+.l-deep{z-index:0;background:
+  radial-gradient(900px 600px at 15% -5%,rgba(77,227,255,.07),transparent 60%),
+  radial-gradient(1000px 700px at 90% 15%,rgba(176,107,255,.09),transparent 60%),
+  radial-gradient(900px 800px at 50% 115%,rgba(255,198,92,.07),transparent 60%),
+  linear-gradient(180deg,#05070d,#070a14)}
+.l-fog{z-index:1;opacity:.35;background-image:
+  radial-gradient(rgba(255,198,92,.12) 1px,transparent 1.6px),
+  radial-gradient(rgba(77,227,255,.1) 1px,transparent 1.6px);
+  background-size:280px 280px,360px 360px;background-position:0 0,140px 100px;
+  animation:fogdrift 70s linear infinite}
+@keyframes fogdrift{to{background-position:280px 280px,500px 460px}}
+.l-grain{z-index:2;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+#fx{position:fixed;inset:0;z-index:60;pointer-events:none}
+
+/* ===== навигация ===== */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(12px);background:rgba(5,7,13,.8);border-bottom:1px solid var(--line)}
+.nav-in{max-width:var(--maxw);margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-family:'Orbitron';font-weight:900;letter-spacing:.22em;font-size:14px;color:var(--gold2)}
+.brand small{display:block;font-family:'JetBrains Mono';font-size:8.5px;letter-spacing:.3em;color:var(--faint)}
+.nav-ch{display:flex;gap:4px;flex-wrap:wrap}
+.nav-ch a{font-family:'JetBrains Mono';font-size:10.5px;color:var(--muted);text-decoration:none;padding:5px 10px;border-radius:999px;transition:.2s}
+.nav-ch a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.nav-ch a.act{color:var(--gold);border:1px solid rgba(255,198,92,.4)}
+
+.wrap{position:relative;z-index:10;max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+/* ===== герой ===== */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:130px 20px 40px;position:relative}
+.eyebrow{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.4em;color:var(--cyan);border:1px solid rgba(77,227,255,.35);border-radius:999px;padding:8px 20px;background:rgba(77,227,255,.05)}
+.hero h1{font-family:'Orbitron';font-weight:900;font-size:clamp(46px,10vw,110px);letter-spacing:.06em;margin-top:30px;
+  color:transparent;background:linear-gradient(100deg,#fff 15%,var(--gold2) 45%,var(--gold) 70%,var(--violet));
+  -webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 30px rgba(255,198,92,.35))}
+.hero .sub{font-family:'Orbitron';letter-spacing:.5em;color:var(--red);font-size:clamp(12px,2vw,18px);margin-top:12px;text-shadow:0 0 18px rgba(255,77,109,.6)}
+.hero .lead{max-width:600px;margin-top:28px;color:var(--muted);font-style:italic;font-size:21px}
+
+/* ===== 3D-сцена в герое ===== */
+.orbital{perspective:1000px;height:300px;display:flex;align-items:center;justify-content:center;margin-top:20px;position:relative}
+.planet{position:relative;width:190px;height:190px;border-radius:50%;
+  background:radial-gradient(circle at 32% 30%,#ffe9c0 0%,var(--gold) 22%,#7a4a12 55%,#120a04 100%);
+  box-shadow:0 0 80px rgba(255,198,92,.5),inset -18px -22px 60px rgba(0,0,0,.75);
+  animation:planetFloat 7s ease-in-out infinite alternate}
+@keyframes planetFloat{to{transform:translateY(-16px)}}
+.ring{position:absolute;top:50%;left:50%;width:320px;height:110px;border-radius:50%;
+  border:2px solid rgba(77,227,255,.4);transform:translate(-50%,-50%) rotateX(74deg);
+  box-shadow:0 0 30px rgba(77,227,255,.3)}
+.ring.r2{width:380px;height:130px;border-color:rgba(176,107,255,.35)}
+.sat{position:absolute;top:50%;left:50%;width:12px;height:12px;border-radius:50%;background:var(--cyan);
+  box-shadow:0 0 14px var(--cyan);animation:satOrbit 12s linear infinite}
+@keyframes satOrbit{from{transform:rotate(0) translateX(170px) rotateX(74deg)}to{transform:rotate(360deg) translateX(170px) rotateX(74deg)}}
+
+/* ===== флаг на мачте (canvas) ===== */
+.flag-zone{margin:34px auto 0;text-align:center}
+.flag-wrap{position:relative;display:inline-block}
+.pole{width:10px;height:230px;border-radius:8px;margin:0 auto;
+  background:linear-gradient(90deg,#8a93b0,#e8edff 40%,#8a93b0);box-shadow:0 0 18px rgba(160,180,255,.3)}
+.flag-canvas{position:absolute;top:6px;left:12px}
+.flag-cap{font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:.24em;color:var(--faint);margin-top:14px}
+.flag-cap b{color:var(--gold)}
+
+/* ===== главы ===== */
+.chapter{padding:90px 0 20px}
+.kicker{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.4em;color:var(--cyan);display:flex;align-items:center;gap:14px}
+.kicker::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(77,227,255,.4),transparent)}
+.chapter h2{font-family:'Orbitron';font-size:clamp(25px,4.4vw,40px);margin:16px 0 8px}
+.chapter h2 span{color:var(--gold)}
+.lede{font-size:21px;font-style:italic;color:var(--muted);max-width:640px}
+p.story{margin:24px 0}
+p.story.t{text-indent:2.2em}
+.hl-a{color:var(--gold2);font-weight:600}.hl-c{color:var(--cyan);font-weight:600}
+.hl-v{color:var(--violet);font-weight:600}.hl-r{color:var(--red);font-weight:600}.hl-g{color:var(--green);font-weight:600}
+
+blockquote{margin:36px 0;padding:24px 28px;border-left:3px solid var(--gold);
+  background:linear-gradient(90deg,rgba(255,198,92,.08),transparent 70%);
+  font-style:italic;font-size:21px}
+blockquote .who{display:block;margin-top:10px;font-style:normal;font-family:'JetBrains Mono';font-size:11px;letter-spacing:.2em;color:var(--faint)}
+
+/* ===== иллюстрации SVG в рамках ===== */
+.plate{margin:38px 0;border:1px solid rgba(255,198,92,.35);border-radius:18px;overflow:hidden;
+  box-shadow:0 40px 90px -40px rgba(0,0,0,.9),0 0 60px -40px rgba(255,198,92,.4);perspective:900px}
+.plate-inner{transition:transform .5s ease}
+.plate:hover .plate-inner{transform:rotateX(2deg) rotateY(-2deg) scale(1.02)}
+.plate svg{display:block;width:100%;height:auto}
+.plate-cap{font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:.22em;color:var(--faint);padding:12px 18px;border-top:1px solid var(--line);background:rgba(0,0,0,.3)}
+.plate-cap b{color:var(--gold)}
+
+/* ===== карточки-статы ===== */
+.dossier{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin:34px 0}
+.cell{background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:.25s}
+.cell:hover{border-color:rgba(255,198,92,.45);transform:translateY(-3px)}
+.cell .l{font-family:'JetBrains Mono';font-size:9.5px;letter-spacing:.22em;color:var(--faint);text-transform:uppercase}
+.cell .v{font-family:'Orbitron';font-size:16px;color:var(--gold2);margin-top:7px}
+.cell .s{font-size:13.5px;color:var(--muted);margin-top:5px}
+
+/* ===== таймлайн ===== */
+.timeline{position:relative;margin:44px 0;padding-left:34px}
+.timeline::before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:2px;
+  background:linear-gradient(180deg,var(--cyan),var(--gold),var(--red));opacity:.5}
+.tl{position:relative;margin-bottom:28px}
+.tl::before{content:"";position:absolute;left:-30px;top:9px;width:12px;height:12px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--gold);box-shadow:0 0 10px rgba(255,198,92,.5)}
+.tl .y{font-family:'JetBrains Mono';font-size:11.5px;letter-spacing:.2em;color:var(--cyan)}
+.tl .t{font-family:'Orbitron';font-size:16px;margin:5px 0 4px}
+.tl .x{color:var(--muted);font-size:16.5px}
+
+/* ===== глаз-разделитель ===== */
+.eyebreak{display:flex;justify-content:center;margin:60px 0}
+.eyebreak i{width:52px;height:26px;border-radius:50%;border:2px solid rgba(255,198,92,.55);position:relative;box-shadow:0 0 26px rgba(255,198,92,.25)}
+.eyebreak i::after{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold);animation:pupil 5s ease-in-out infinite}
+@keyframes pupil{0%,100%{width:9px;height:9px}48%{width:11px;height:11px}52%{width:4px;height:4px;opacity:.4}}
+
+/* ===== ЭКЗАМЕН ===== */
+.exam-shell{margin:90px 0 40px;border:1px solid rgba(176,107,255,.4);border-radius:24px;overflow:hidden;
+  background:linear-gradient(150deg,rgba(176,107,255,.08),rgba(77,227,255,.04) 55%,transparent),var(--glass2);
+  box-shadow:0 50px 110px -40px rgba(0,0,0,.95)}
+.exam-head{padding:34px 30px 22px;text-align:center;border-bottom:1px solid var(--line);position:relative}
+.exam-head::before{content:"🎓 ЭКЗАМЕН МАКАНА";position:absolute;top:0;left:0;font-family:'Orbitron';font-size:10px;font-weight:800;letter-spacing:.24em;color:#1b1200;background:linear-gradient(90deg,var(--gold),#ffe9b0);padding:7px 20px;border-radius:0 0 16px 0}
+.exam-head h3{font-family:'Orbitron';font-size:clamp(22px,3.6vw,32px);margin-top:14px}
+.exam-head p{color:var(--muted);max-width:620px;margin:10px auto 0;font-size:15.5px}
+
+.exam-body{padding:28px 30px 34px}
+.diff-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.dtab{padding:8px 16px;border-radius:999px;border:1px solid var(--line-strong,rgba(255,255,255,.25));background:rgba(255,255,255,.04);color:var(--muted);font-family:'JetBrains Mono';font-size:11.5px;cursor:pointer;transition:.2s}
+.dtab.on{color:#1b1200;background:linear-gradient(180deg,var(--gold),#e09a2b);border-color:transparent;font-weight:700}
+.dtab.on.d-hard{background:linear-gradient(180deg,var(--red),#b3123f);color:#fff}
+.dtab.on.d-exp{background:linear-gradient(180deg,var(--violet),#7b2ff0);color:#fff}
+.dtab.on.d-easy{background:linear-gradient(180deg,var(--green),#1fae66);color:#04231a}
+
+.progress-wrap{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.progress-bar{flex:1;height:8px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}
+.progress-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.progress-num{font-family:'JetBrains Mono';font-size:12px;color:var(--muted);white-space:nowrap}
+.progress-num b{color:var(--gold)}
+
+.q-card{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:18px;padding:24px 26px;margin-bottom:20px;animation:qIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes qIn{from{opacity:0;transform:translateY(20px)}}
+.q-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.q-num{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.2em;color:var(--faint)}
+.q-diff{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.16em;padding:4px 11px;border-radius:999px}
+.qd-easy{background:rgba(77,255,158,.12);color:var(--green);border:1px solid rgba(77,255,158,.35)}
+.qd-std{background:rgba(77,227,255,.12);color:var(--cyan);border:1px solid rgba(77,227,255,.35)}
+.qd-hard{background:rgba(255,77,109,.12);color:var(--red);border:1px solid rgba(255,77,109,.35)}
+.qd-exp{background:rgba(176,107,255,.14);color:var(--violet);border:1px solid rgba(176,107,255,.4)}
+.q-text{font-family:'Orbitron';font-size:clamp(16px,2.2vw,19px);font-weight:700;line-height:1.5;margin-bottom:16px}
+.opts{display:grid;gap:9px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;padding:13px 16px;border-radius:12px;cursor:pointer;
+  border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);font-family:'Cormorant Garamond',serif;font-size:16.5px;transition:.2s}
+.opt:hover{border-color:rgba(255,198,92,.5);background:rgba(255,198,92,.06)}
+.opt .key{font-family:'JetBrains Mono';font-size:11px;color:var(--faint);border:1px solid var(--line);border-radius:7px;padding:3px 8px;min-width:26px;text-align:center}
+.opt.correct{border-color:rgba(77,255,158,.7);background:rgba(77,255,158,.1)}
+.opt.correct .key{color:var(--green);border-color:rgba(77,255,158,.6)}
+.opt.wrong{border-color:rgba(255,77,109,.7);background:rgba(255,77,109,.1)}
+.opt.wrong .key{color:var(--red);border-color:rgba(255,77,109,.6)}
+.opt:disabled{cursor:default;opacity:.85}
+.expl{margin-top:14px;border-left:3px solid var(--cyan);background:rgba(77,227,255,.06);border-radius:0 12px 12px 0;padding:14px 18px;font-size:15.5px;color:var(--muted);display:none;animation:qIn .4s ease}
+.expl.show{display:block}
+.expl b{color:var(--cyan)}
+.expl.good{border-left-color:var(--green);background:rgba(77,255,158,.06)}
+.expl.good b{color:var(--green)}
+.expl.bad{border-left-color:var(--red);background:rgba(255,77,109,.06)}
+.expl.bad b{color:var(--red)}
+
+.exam-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.ebtn{padding:14px 30px;border-radius:999px;border:none;cursor:pointer;font-family:'Orbitron';font-weight:700;font-size:13px;letter-spacing:.14em;transition:.2s}
+.ebtn.gold{background:linear-gradient(180deg,var(--gold),#e09a2b);color:#1b1200;box-shadow:0 10px 28px -10px rgba(255,198,92,.7)}
+.ebtn.gold:hover{transform:translateY(-2px)}
+.ebtn.ghost{background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--ink)}
+.ebtn.ghost:hover{background:rgba(255,255,255,.12)}
+
+/* результаты */
+.result{display:none;text-align:center;padding:30px 10px}
+.result.show{display:block;animation:qIn .5s ease}
+.score-ring{width:180px;height:180px;margin:10px auto;position:relative}
+.score-ring svg{transform:rotate(-90deg)}
+.score-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.score-num b{font-family:'Orbitron';font-size:38px;color:var(--gold)}
+.score-num span{font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:.2em;color:var(--faint)}
+.grade{font-family:'Orbitron';font-size:clamp(20px,3vw,28px);margin-top:16px}
+.grade-note{color:var(--muted);max-width:560px;margin:12px auto 0;font-size:16px}
+.review{margin-top:26px;text-align:left}
+.review-item{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px;font-size:15px;background:rgba(0,0,0,.2)}
+.review-item.ok{border-color:rgba(77,255,158,.4)}
+.review-item.no{border-color:rgba(255,77,109,.4)}
+.review-item .rq{font-weight:700;font-family:'Orbitron';font-size:13.5px;margin-bottom:6px}
+.review-item .ra{color:var(--muted)}
+.review-item .ra b{color:var(--green)}
+.review-item .ra b.w{color:var(--red)}
+
+footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 20px;text-align:center;color:var(--faint);font-family:'JetBrains Mono';font-size:11px;letter-spacing:.14em;line-height:2.2}
+footer b{color:var(--muted)}
+
+/* появление */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.vis{opacity:1;transform:none}
+
+@media(max-width:640px){
+  body{font-size:17.5px}
+  .nav-ch a{padding:4px 8px;font-size:10px}
+  .exam-body{padding:20px 16px 26px}
+  .planet{width:150px;height:150px}
+  .ring{width:250px;height:86px}.ring.r2{width:300px;height:104px}
+  .sat{animation-name:none;transform:translateX(130px) rotateX(74deg)}
+}
+</style>
+</head>
+<body>
+
+<div class="layer l-deep"></div>
+<div class="layer l-fog"></div>
+<div class="layer l-grain"></div>
+<canvas id="fx"></canvas>
+
+<nav>
+  <div class="nav-in">
+    <div class="brand">ХРОНИКИ МАКАНА<small>АРХИВ · ПОЛНОЕ ИЗДАНИЕ</small></div>
+    <div class="nav-ch" id="navCh">
+      <a href="#ch0" class="act">Пролог</a>
+      <a href="#ch1">I · Заря</a>
+      <a href="#ch2">II · Королевство</a>
+      <a href="#ch3">III · Барьер</a>
+      <a href="#ch4">IV · Кольцо</a>
+      <a href="#ch5">V · Настоящее</a>
+      <a href="#exam">🎓 Экзамен</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ================= ГЕРОЙ ================= -->
+<header class="hero" id="ch0">
+  <span class="eyebrow">ИСТОРИЧЕСКОЕ ИЗДАНИЕ · ДОПУСК: ОБЩИЙ</span>
+  <h1>МАКАН</h1>
+  <div class="sub">ОТ ЗЕМЛЯЧЕСКИХ ХОЛМОВ ДО КОЛЬЦА INGRET</div>
+  <p class="lead">«История Макана — это история упрямства. Страны, которая семь раз теряла всё — и семь раз отстраивала себя заново, уже с новым гербом на том же месте».</p>
+
+  <div class="orbital">
+    <div class="planet"></div>
+    <div class="ring"></div>
+    <div class="ring r2"></div>
+    <div class="sat"></div>
+  </div>
+
+  <div class="flag-zone">
+    <div class="flag-wrap">
+      <div class="pole"></div>
+      <canvas class="flag-canvas" id="flag" width="230" height="150"></canvas>
+    </div>
+    <div class="flag-cap">ШТАНДАРТ МАКАНА · <b>подвигай мышью — флаг отвечает ветром</b> · на телефоне — веди пальцем</div>
+  </div>
+</header>
+
+<!-- ================= ПРОЛОГ ================= -->
+<section class="chapter reveal">
+  <div class="kicker">ПРОЛОГ</div>
+  <h2>Страна на <span>семи холмах пепла</span></h2>
+  <p class="story">Спроси любого жителя Кольца INGRET, что он знает о Макане, и он ответит одним словом: «выстоял». Это будет и правдой, и недостатком правды — потому что за этим словом скрываются семь столетий, два падения династий, одна глухая изоляция, экономическое чудо на ренте и один очень упрямый народ, который однажды решил, что если у него отнять небо — он построит новое.</p>
+  <p class="story">Эта хроника — полное собрание: от первого земляческого костра на холмах Древнего Пояса до матричных мостов современности. Она заканчивается экзаменом. Не формальным — тем, который сдают все, кто считает себя знатоком Макана. Удачи.</p>
+  <blockquote>
+    «Историю пишут победители? В Макане её переписывали столько раз, что сейчас она принадлежит всем, кто её помнит».
+    <span class="who">— ЛЕТОПИСЕЦ ОРДЕН КАМЕННОГО КВАДРАТА, ТОМ 1</span>
+  </blockquote>
+</section>
+
+<!-- ================= ГЛАВА I ================= -->
+<section class="chapter reveal" id="ch1">
+  <div class="kicker">ГЛАВА I</div>
+  <h2>Заря: <span>холмы Древнего Пояса</span></h2>
+  <p class="lede">Эпоха Первого Костра · примерно за 1200 лет до присоединения к Кольцу</p>
+
+  <p class="story t">Макан начинался не как государство, а как спор. Семь родов пастухов спорили за одну долину — единственную зелёную щель среди серых холмов Древнего Пояса, где кristall-роса выпадала достаточно часто, чтобы поить стада. Спор длился девять лет. На десятый год старейшины родов сошлись на том, что не смогли за девять лет: долина будет общей, а спор — вечным, как традиция. Так родился <span class="hl-a">Обет Семи</span> — первый закон Макана, действующий до сих пор.</p>
+  <p class="story">Обет Семи гласил простое: «Никто из семи не владеет долиной. Долина владеет всеми». Из этого принципа выросло всё остальное — и вечный совет старейшин, и гордость горцев, и их знаменитое нежелание подчиняться чужим коронам.</p>
+
+  <div class="plate reveal">
+    <div class="plate-inner">
+      <svg viewBox="0 0 760 380" role="img" aria-label="Древний Пояс: семь холмов и первый костёр">
+        <defs>
+          <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0b1024"/><stop offset="60%" stop-color="#1a1430"/><stop offset="100%" stop-color="#2b1a3a"/>
+          </linearGradient>
+          <radialGradient id="fire1" cx="50%" cy="80%" r="60%">
+            <stop offset="0%" stop-color="#ffe9b0"/><stop offset="35%" stop-color="#ff9e4d"/><stop offset="100%" stop-color="rgba(255,158,77,0)"/>
+          </radialGradient>
+        </defs>
+        <rect width="760" height="380" fill="url(#sky1)"/>
+        <circle cx="620" cy="70" r="34" fill="#ffe3a6" opacity=".9"/>
+        <circle cx="620" cy="70" r="52" fill="#ffe3a6" opacity=".12"/>
+        <g fill="#0e1428">
+          <path d="M0 300 L90 220 L170 290 L260 200 L350 292 L450 214 L560 296 L660 230 L760 300 L760 380 L0 380 Z"/>
+        </g>
+        <g fill="#141c3a">
+          <path d="M0 330 L120 268 L240 330 L370 258 L500 332 L640 272 L760 336 L760 380 L0 380 Z"/>
+        </g>
+        <ellipse cx="380" cy="332" rx="120" ry="60" fill="url(#fire1)" opacity=".8"/>
+        <g>
+          <path d="M368 344 L380 300 L392 344 Z" fill="#ff9e4d"/>
+          <path d="M372 344 L380 316 L388 344 Z" fill="#ffe9b0"/>
+        </g>
+        <g stroke="#ffc65c" stroke-width="2.5" fill="none" opacity=".85">
+          <circle cx="380" cy="250" r="58" stroke-dasharray="4 10"/>
+        </g>
+        <g font-family="JetBrains Mono, monospace" font-size="11" fill="#98a4c4" text-anchor="middle">
+          <text x="380" y="60">СЕМЬ РОДОВ · ОДНА ДОЛИНА</text>
+        </g>
+        <g fill="#4de3ff" opacity=".8">
+          <circle cx="80" cy="80" r="2"/><circle cx="180" cy="46" r="1.6"/><circle cx="300" cy="90" r="2"/>
+          <circle cx="500" cy="55" r="1.6"/><circle cx="700" cy="120" r="2"/>
+        </g>
+      </svg>
+    </div>
+    <div class="plate-cap">Рис. 1 — <b>Первый Костёр</b>. Семь родов и одна долина. Гравюра эпохи Обета</div>
+  </div>
+
+  <p class="story">За шесть столетий холмские роды построили первое каменное поселение — <span class="hl-a">Квартау</span>, «семь дворов на семи холмах». Квартау стал прообразом всего: и столицы, и гимна, и знаменитой городской планировки Макана, где каждый квартал принадлежит «своему» роду и обязан угощать чужих. Гостей кормили до отвала — и требовали взамен одну вещь: рассказ. Устная история была валютой древнего Макана.</p>
+
+  <div class="dossier reveal">
+    <div class="cell"><div class="l">Первое поселение</div><div class="v">Квартау</div><div class="s">семь дворов на семи холмах</div></div>
+    <div class="cell"><div class="l">Основной закон</div><div class="v">Обет Семи</div><div class="s">«Долина владеет всеми»</div></div>
+    <div class="cell"><div class="l">Валюта эпохи</div><div class="v">Рассказы</div><div class="s">устная история как оплата</div></div>
+    <div class="cell"><div class="l">Символ</div><div class="v">Костёр</div><div class="s">не гасить ни при каких ветрах</div></div>
+  </div>
+  <div class="eyebreak"><i></i></div>
+</section>
+
+<!-- ================= ГЛАВА II ================= -->
+<section class="chapter reveal" id="ch2">
+  <div class="kicker">ГЛАВА II</div>
+  <h2>Королевство Ветров: <span>расцвет и первый грех</span></h2>
+  <p class="lede">Эпоха Династии Ветров · 400 лет расцвета · 60 лет позора</p>
+
+  <p class="story t">Когда в долину пришли первые межзвёздные торговцы, Макан был аграрной задворкой. Через двести лет — центром ветрового машиностроения сектора. Чудо совершила <span class="hl-a">Династия Ветров</span>, вторая королевская династия Макана. Они поняли то, чего не поняли соседи: холмы, которые все считали проклятием, идеальны для ветряных башен-коллекторов. За поколение Макан из импортёра энергии стал экспортёром — и впервые в истории мог диктовать цены.</p>
+  <p class="story">Расцвет был оглушительным. Столица Квартау застроилась ярусами, был пробит первый глубокий тоннель сквозь Пояс, открыта Королевская академия Ветров — то самое учебное заведение, экзамен которого ты найдёшь в конце этой страницы (правда, теперь он цифровой, а раньше сдававшие писали его на глиняных табличках, и провал означал год мытья коллекторов).</p>
+
+  <p class="story">Но у расцвета была цена. На пике могущества король <span class="hl-r">Ветрен III</span> нарушил Обет Семи: объявил долину и её ветряные башни собственностью короны. Народ Макана запомнил это как <span class="hl-a">Первый Грех</span>. Через два года случилось немыслимое: семь родов — все до единого — разом подняли восстание. Хронисты называют его «Тихой войной»: за три месяца не произошло ни одного сражения, но каждая башня короны в долине отключилась. Все. В одну ночь. Король проснулся в темноте и понял, что его королевство — это выключатель, к которому у народа есть доступ.</p>
+  <blockquote>
+    «Мы не сражались с королём. Мы просто перестали поворачивать ключ. Пусть корона сама решит, чего она хочет больше: долины или света».
+    <span class="who">— ИЗ РЕЧИ СТАРЕЙШИНЫ РОДА ТАРЕН, «ТИХАЯ ВОЙНА»</span>
+  </blockquote>
+
+  <div class="plate reveal">
+    <div class="plate-inner">
+      <svg viewBox="0 0 760 380" role="img" aria-label="Ветряные башни Квартау">
+        <defs>
+          <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#07101c"/><stop offset="100%" stop-color="#101a30"/>
+          </linearGradient>
+        </defs>
+        <rect width="760" height="380" fill="url(#sky2)"/>
+        <g stroke="#4de3ff" stroke-width="2" fill="#0e1830" opacity=".9">
+          <g transform="translate(120,120)"><path d="M0 240 L0 40 L10 40 L10 240 Z" fill="#18244a"/><path d="M10 40 L70 18 L10 -4 Z" fill="#22335f"/><circle cx="10" cy="18" r="7" fill="#4de3ff"/></g>
+          <g transform="translate(330,90)"><path d="M0 270 L0 60 L12 60 L12 270 Z" fill="#18244a"/><path d="M12 60 L84 34 L12 8 Z" fill="#22335f"/><circle cx="12" cy="34" r="8" fill="#4de3ff"/></g>
+          <g transform="translate(560,140)"><path d="M0 220 L0 60 L9 60 L9 220 Z" fill="#18244a"/><path d="M9 60 L64 40 L9 20 Z" fill="#22335f"/><circle cx="9" cy="40" r="6" fill="#4de3ff"/></g>
+        </g>
+        <g stroke="#b06bff" opacity=".25" fill="none">
+          <path d="M60 160 Q200 120 340 150 T640 130" stroke-dasharray="6 10"/>
+          <path d="M60 200 Q220 160 380 190 T700 170" stroke-dasharray="4 12"/>
+        </g>
+        <g font-family="JetBrains Mono, monospace" font-size="11" fill="#98a4c4" text-anchor="middle">
+          <text x="380" y="52">КОЛЛЕКТОРЫ ДИНАСТИИ ВЕТРОВ · РАБОЧАЯ СХЕМА</text>
+        </g>
+      </svg>
+    </div>
+    <div class="plate-cap">Рис. 2 — <b>Башни-коллекторы</b>. Источник могущества и причина Первого Греха</div>
+  </div>
+
+  <p class="story">«Тихая война» закончилась первым в истории Макана <span class="hl-a">Хартией Ветров</span> — документом, который ограничивал власть короны и возвращал долину семи родам. Историки спорят, считать ли Хартию первым конституционным актом Кольца INGRET. Династия Ветров после этого медленно угасала — по легенде, последний её король умер в обители на периферии, отказавшись от титула и попросив записать на его могиле только одно слово: «извиняюсь». Надпись сохранилась. Туристы ездят к ней до сих пор.</p>
+</section>
+
+<!-- ================= ГЛАВА III ================= -->
+<section class="chapter reveal" id="ch3">
+  <div class="kicker">ГЛАВА III</div>
+  <h2>Барьер: <span>изоляция, которую выбрали сами</span></h2>
+  <p class="lede">Эпоха Закрытых Границ · 130 лет тишины</p>
+
+  <p class="story t">Когда сектором начала править эпоха крупных союзов, Макан отказался вступать во все. Официальная причина — «нейтралитет Обета». Настоящая — страх. Маканцы видели, что происходит с малыми государствами в больших альянсах: их голоса растворяются, их рента уходит, их культура становится разделом в чужих каталогах. Совет старейшин проголосовал за <span class="hl-a">Барьерную политику</span>: закрыть орбитальные шлюзы, ввести запрет на чужие маркизы (торговые посты) на территории страны и жить на то, что есть.</p>
+  <p class="story">Тринадцать десятилетий Макан жил в замкнутом контуре. Это был странный период: бедный, гордый, невероятно творческий. Изоляция родила то, что сегодня называют <span class="hl-c">«маканским стилем»</span> — направление в визуальном искусстве IZO, где каждая работа обязана содержать элемент, придуманный автором самостоятельно, без внешних референсов. Экзаменаторы Академии до сих пор безжалостно вычёркивают работы «слишком похожие на чужое».</p>
+  <p class="story">Цена изоляции была высокой: за 130 лет Макан отстал в матричных технологиях на два поколения. Когда Барьер пал, страну встретили как «очаровательный музей». Это оскорбление переживается маканцами до сих пор — и объясняет их сегодняшнюю одержимость технологическими рывками.</p>
+
+  <div class="timeline reveal">
+    <div class="tl"><div class="y">ГОД 0 Б.</div><div class="t">Указ о Барьере</div><div class="x">Совет старейшин закрывает шлюзы. 12 голосов «за», 2 «против», 1 воздержался — тот единственный голос воздержавшегося старейшины позже станет именем улицы в Квартау.</div></div>
+    <div class="tl"><div class="y">ГОД 19 Б.</div><div class="t">Первая зима дефицита</div><div class="x">Не хватает импортных деталей для башен. Род Тарен открывает собственные мастерские — начало маканского машиностроения.</div></div>
+    <div class="tl"><div class="y">ГОД 44 Б.</div><div class="t">Рождение маканского стиля IZO</div><div class="x">Академия вводит правило «одного своего элемента». Спор о том, что считать «своим», не завершён до сих пор.</div></div>
+    <div class="tl"><div class="y">ГОД 90 Б.</div><div class="t">Великая тишина</div><div class="x">Десять лет — ни одного корабля над страной. Хронисты пишут: «Небо принадлежит птицам. Наконец-то».</div></div>
+    <div class="tl"><div class="y">ГОД 130 Б.</div><div class="t">Падение Барьера</div><div class="x">Экономический кризис вынуждает открыть шлюзы. Первым вошёл торговый караван из КАТ — с товаром и, что важнее, с новостями.</div></div>
+  </div>
+  <div class="eyebreak"><i></i></div>
+</section>
+
+<!-- ================= ГЛАВА IV ================= -->
+<section class="chapter reveal" id="ch4">
+  <div class="kicker">ГЛАВА IV</div>
+  <h2>Вход в Кольцо: <span>рента, валюта и один шикарный фарт</span></h2>
+  <p class="lede">Эпоха INGRET · от протокола о вступлении до наших дней</p>
+
+  <p class="story t">Открывшись, Макан обнаружил, что мир изменился без него. Центром всего стало <span class="hl-v">Кольцо INGRET</span> — торгово-политическое объединение государств вокруг рынка КАТ и единого курса K-VALVI. Макан подал заявку на вступление — и получил отказ. Дважды. Причиной, по слухам, был юмористический пункт протокола: «кандидат должен иметь береговую линию», а Макан — внутренняя страна без морей.</p>
+  <p class="story">Третья заявка прошла случайно. Вернее — благодаря одному фарту, который маканцы обожают вспоминать: в год голосования в Кольце как раз поменяли регламент, и пункт про береговую линию отменили как «устаревший». Макан был принят единогласно — во многом потому, что к этому моменту его ветряные коллекторы стали незаменимы для энергосистемы Кольца.</p>
+  <p class="story">Членство изменило всё. Макан вошёл в периметр <span class="hl-a">ренотовой экономики</span>: рента — топливо Кольца — добывалась у соседей, перерабатывалась в маканских плавильнях с их легендарной точностью, и Макан научился зарабатывать на каждом этапе. Страна, которая 130 лет жила на «то, что есть», вдруг стала одной из самых экономически грамотных в Кольце. Кризис ренты 870K/1670K Макан встретил с подушкой reserves — и именно маканские аналитики первыми предсказали перелом тренда, за что их аналитический отдел до сих пор зовут «Семью Долины».</p>
+
+  <div class="plate reveal">
+    <div class="plate-inner">
+      <svg viewBox="0 0 760 380" role="img" aria-label="Макан в составе Кольца INGRET">
+        <defs>
+          <radialGradient id="coreG" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff"/><stop offset="40%" stop-color="#4de3ff"/><stop offset="100%" stop-color="rgba(77,227,255,0)"/>
+          </radialGradient>
+        </defs>
+        <rect width="760" height="380" fill="#060a16"/>
+        <circle cx="380" cy="190" r="30" fill="url(#coreG)"/>
+        <g fill="none" stroke-linecap="round">
+          <ellipse cx="380" cy="190" rx="220" ry="90" stroke="rgba(77,227,255,.35)" stroke-width="2"/>
+          <ellipse cx="380" cy="190" rx="290" ry="120" stroke="rgba(176,107,255,.28)" stroke-width="2" stroke-dasharray="6 12"/>
+        </g>
+        <g font-family="JetBrains Mono, monospace" font-size="11">
+          <g><circle cx="600" cy="190" r="9" fill="#ff4d6d"/><text x="600" y="174" fill="#ff8fa0" text-anchor="middle">FINA</text></g>
+          <g><circle cx="240" cy="118" r="9" fill="#4dff9e"/><text x="240" y="102" fill="#9affc8" text-anchor="middle">BLECAVIA</text></g>
+          <g><circle cx="180" cy="250" r="9" fill="#ffaa44"/><text x="180" y="282" fill="#ffd18a" text-anchor="middle">KATRIN</text></g>
+          <g><circle cx="560" cy="110" r="9" fill="#b06bff"/><text x="560" y="94" fill="#d0a6ff" text-anchor="middle">PDA</text></g>
+          <g><circle cx="470" cy="262" r="13" fill="#ffc65c"/><text x="470" y="300" fill="#ffe3a6" text-anchor="middle">МАКАН</text></g>
+        </g>
+        <g font-family="JetBrains Mono, monospace" font-size="10" fill="#5d6884" text-anchor="middle">
+          <text x="380" y="352">СХЕМА КОЛЬЦА INGRET · ПОЛОЖЕНИЕ МАКАНА (ГЛУБИННЫЙ УЗЕЛ)</text>
+        </g>
+      </svg>
+    </div>
+    <div class="plate-cap">Рис. 3 — <b>Макан в Кольце</b>. Глубинный узел без моря — и с самым громким голосом</div>
+  </div>
+
+  <div class="dossier reveal">
+    <div class="cell"><div class="l">Вступление в INGRET</div><div class="v">3-я заявка</div><div class="s">после отмены «берегового» пункта</div></div>
+    <div class="cell"><div class="l">Экспорт №1</div><div class="v">Ветровая энергия</div><div><div class="s">коллекторы Пояса кормят сектор</div></div></div>
+    <div class="cell"><div class="l">Аналитики</div><div class="v">«Семь Долины»</div><div class="s">предсказали перелом курса ренты</div></div>
+    <div class="cell"><div class="l">Национальная валюта</div><div class="v">K-VALVI</div><div class="s">курс сегодня — $2.00</div></div>
+  </div>
+</section>
+
+<!-- ================= ГЛАВА V ================= -->
+<section class="chapter reveal" id="ch5">
+  <div class="kicker">ГЛАВА V</div>
+  <h2>Настоящее: <span>тихая держава с громким стилем</span></h2>
+  <p class="lede">Сегодняшний день хроники</p>
+
+  <p class="story t">Сегодня Макан — это небольшой по территории, средний по населению и огромный по влиянию на вкус член Кольца INGRET. Он не воюет (нейтралитет Обета в силе), не импортирует культуру и не экспортирует людей. Он экспортирует три вещи: энергию, точность и стиль. Визуальные IZO-кейсы маканской школы ценятся выше средних по Кольцу именно за «один свой элемент» — наследие Барьерной эпохи.</p>
+  <p class="story">Внутри — многовековая система Советов, где семь «родовых» округов до сих пор делят власть по квоте Обета Семи. Конфликты внутри решаются сдержанно: последний военный конфликт на территории Макана случился 89 лет назад, и то — из-за коровы, переплывшей границу округов. Корову вернули. Округа помирились. Хронисты записали: «Самая короткая война Макана длилась 4 часа и завершилась обедом».</p>
+  <blockquote>
+    «Макан не старается нравиться. Макан старается быть нужен. Разница объясняет всё».
+    <span class="who">— ПРЕДСЕДАТЕЛЬ СОВЕТА СЕМИ, ЕЖЕГОДНОЕ ОБРАЩЕНИЕ</span>
+  </blockquote>
+
+  <div class="stats reveal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:30px 0">
+    <div class="cell" style="text-align:center"><div class="l">Население</div><div class="v">7.1 млн</div></div>
+    <div class="cell" style="text-align:center"><div class="l">Округов</div><div class="v">7</div></div>
+    <div class="cell" style="text-align:center"><div class="l">Последняя война</div><div class="v">89 лет назад</div></div>
+    <div class="cell" style="text-align:center"><div class="l">Экспорт</div><div class="v">3 вещи</div></div>
+  </div>
+  <p class="story">А дальше — экзамен. Академия Ветров передала нам актуальный билет: 24 вопроса, четыре уровня сложности, объяснения к каждому. Если наберёшь 90% и выше — считай, что ты знаешь Макан лучше половины его собственных граждан. Поехали.</p>
+</section>
+
+<!-- ================= ЭКЗАМЕН ================= -->
+<section class="exam-shell reveal" id="exam">
+  <div class="exam-head">
+    <h3>Экзамен Академии Ветров</h3>
+    <p>24 вопроса · 4 уровня сложности · объяснение после каждого ответа · итоги с разбором. Лёгкие — для разогрева, стандарт — база, сложные — даты и цифры, экспресс — запутанные формулировки, где легко проколоться.</p>
+  </div>
+  <div class="exam-body">
+    <div class="diff-tabs" id="diffTabs">
+      <button class="dtab on d-easy" data-d="all">ВСЕ ВОПРОСЫ</button>
+      <button class="dtab on d-easy" data-d="easy">ЛЕГКИЕ</button>
+      <button class="dtab" data-d="std">СТАНДАРТ</button>
+      <button class="dtab d-hard" data-d="hard">СЛОЖНЫЕ</button>
+      <button class="dtab d-exp" data-d="exp">ЭКСПРЕСС · ЗАПУТАННЫЕ</button>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+      <div class="progress-num">Отвечено: <b id="progNum">0/0</b> · Верно: <b id="progOk" style="color:var(--green)">0</b></div>
+    </div>
+
+    <div id="examArea"></div>
+
+    <div class="result" id="resultBox">
+      <h3 class="grade" id="gradeTitle">—</h3>
+      <div class="score-ring">
+        <svg width="180" height="180">
+          <circle cx="90" cy="90" r="80" stroke="rgba(255,255,255,.08)" stroke-width="12" fill="none"/>
+          <circle id="ringArc" cx="90" cy="90" r="80" stroke="url(#gradRing)" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="502.6" stroke-dashoffset="502.6" style="transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)"/>
+          <defs><linearGradient id="gradRing"><stop offset="0%" stop-color="#4de3ff"/><stop offset="100%" stop-color="#ffc65c"/></linearGradient></defs>
+        </svg>
+        <div class="score-num"><b id="scorePct">0%</b><span>ПРАВИЛЬНЫХ</span></div>
+      </div>
+      <div class="grade" id="gradeLabel">—</div>
+      <p class="grade-note" id="gradeNote"></p>
+      <div class="review" id="reviewBox"></div>
+      <div class="exam-actions">
+        <button class="ebtn gold" onclick="restartExam()">Пройти заново</button>
+        <button class="ebtn ghost" onclick="window.scrollTo({top:0,behavior:'smooth'})">Наверх к истории</button>
+      </div>
+    </div>
+
+    <div class="exam-actions" style="margin-top:6px" id="startRow">
+      <button class="ebtn gold" onclick="startExam()">Начать экзамен</button>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  ХРОНИКИ МАКАНА · АРХИВ АКАДЕМИИ ВЕТРОВ · ИЗДАНИЕ С ЭКЗАМЕНОМ<br>
+  <b>Художественный проект · вымышленная вселенная INGRET</b><br>
+  Иллюстрации: гравюры архива · Схемы: кафедра картографии
+</footer>
+
+<script>
+/* ================= ФЛАГ: канвас с волной ================= */
+(function(){
+  const cv=document.getElementById('flag'),x=cv.getContext('2d');
+  const W=cv.width,H=cv.height;
+  let wind=0,windT=0,t=0;
+  /* флаг: тёмно-синее поле, золотая полоса, красная звезда-семёрка */
+  function draw(){
+    t+=.016;
+    wind*=.94; // затухание ветра
+    const segs=46;
+    x.clearRect(0,0,W,H);
+    for(let i=0;i<segs;i++){
+      const px=i*(W/segs),px2=(i+1)*(W/segs);
+      const phase=t*6+px*.045;
+      const amp=5+wind*1.2;
+      const dy=Math.sin(phase)*amp;
+      const dy2=Math.sin(t*6+px2*.045)*amp;
+      const k=dy2-dy; // наклон сегмента
+      x.save();
+      x.translate(px,dy);
+      x.transform(1,0,k/16,1,0,0);
+      // тело флага
+      const grd=x.createLinearGradient(0,0,0,H);
+      grd.addColorStop(0,'#101c4a');grd.addColorStop(1,'#0a1330');
+      x.fillStyle=grd;x.fillRect(0,0,W/segs+1,H);
+      x.fillStyle='rgba(255,198,92,.9)';x.fillRect(0,H*.42,W/segs+1,7);
+      x.restore();
+    }
+    // звезда поверх
+    x.save();x.translate(34,H/2+Math.sin(t*6+34*.045)*(5+wind*1.2));
+    x.fillStyle='#ff4d6d';x.beginPath();
+    for(let i=0;i<7;i++){const a=i/7*Math.PI*2-Math.PI/2;
+      x.lineTo(Math.cos(a)*13,Math.sin(a)*13);
+      const a2=a+Math.PI/7;x.lineTo(Math.cos(a2)*5.5,Math.sin(a2)*5.5)}
+    x.closePath();x.fill();
+    x.restore();
+    requestAnimationFrame(draw);
+  }
+  function addWind(v){wind=Math.min(60,wind+v)}
+  addEventListener('mousemove',e=>addWind(Math.abs(e.movementX)*.35+Math.abs(e.movementY)*.2));
+  addEventListener('touchmove',e=>{const tt=e.touches[0];addWind(2.2)},{passive:true});
+  draw();
+})();
+
+/* ================= ЧАСТИЦЫ ЗА КУРСОРОМ ================= */
+(function(){
+  const cv=document.getElementById('fx'),x=cv.getContext('2d');
+  let P=[];
+  function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener('resize',rs);
+  const COLORS=['#ffc65c','#4de3ff','#b06bff','#ff4d6d','#ffe3a6'];
+  addEventListener('mousemove',e=>{
+    for(let i=0;i<3;i++)P.push({x:e.clientX+(Math.random()*8-4),y:e.clientY+(Math.random()*8-4),
+      vx:(Math.random()-.5)*1.2,vy:-1-Math.random()*1.5,r:1+Math.random()*2.4,
+      life:1,c:COLORS[Math.floor(Math.random()*COLORS.length)]});
+    if(P.length>420)P=P.slice(-420);
+  });
+  addEventListener('touchmove',e=>{
+    const tt=e.touches[0];
+    for(let i=0;i<3;i++)P.push({x:tt.clientX,y:tt.clientY,vx:(Math.random()-.5)*1.4,vy:-1.4-Math.random()*1.4,
+      r:1+Math.random()*2.4,life:1,c:COLORS[Math.floor(Math.random()*COLORS.length)]});
+    if(P.length>420)P=P.slice(-420);
+  },{passive:true});
+  (function loop(){
+    x.clearRect(0,0,cv.width,cv.height);
+    P=P.filter(p=>p.life>0);
+    P.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;p.vy+=.055;p.life-=.016;
+      x.globalAlpha=Math.max(0,p.life);
+      x.beginPath();x.arc(p.x,p.y,p.r,0,6.28);x.fillStyle=p.c;
+      x.shadowColor=p.c;x.shadowBlur=8;x.fill();x.shadowBlur=0;
+    });
+    x.globalAlpha=1;
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* ================= ПОЯВЛЕНИЕ И НАВИГАЦИЯ ================= */
+(function(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}
+  }),{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  const links=[...document.querySelectorAll('#navCh a')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  addEventListener('scroll',()=>{
+    let idx=0;
+    secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)idx=i});
+    links.forEach((a,i)=>a.classList.toggle('act',i===idx));
+  },{passive:true});
+})();
+
+/* ================= ЭКЗАМЕН ================= */
+const QUESTIONS=[
+/* ---------- ЛЕГКИЕ ---------- */
+{d:'easy',q:'Что гласит Обет Семи — первый закон Макана?',o:['Долина владеет всеми','Семь родов владеют долиной по очереди','Корона владеет долиной','Долина принадлежит Кольцу'],c:0,ex:'Обет Семи: «Никто из семи не владеет долиной. Долина владеет всеми». Именно поэтому король Ветрен III, объявивший долину собственностью короны, нарушил главный закон.'},
+{d:'easy',q:'Как называлось первое поселение Макана?',o:['Квартау','Гнездо Ветров','Таренград','Пояс-Сити'],c:0,ex:'Квартау — «семь дворов на семи холмах». Прообраз столицы и планировки страны.'},
+{d:'easy',q:'Какой символ считается главным у древних маканцев?',o:['Костёр, который нельзя гасить','Ветряная мельница','Корона','Море'],c:0,ex:'Костёр — символ единства семи родов: «не гасить ни при каких ветрах». Моря у Макана нет вообще — вспомни шутку про «береговую линию».'},
+{d:'easy',q:'В состав какого объединения входит Макан?',o:['Кольцо INGRET','Союз Долин','Пакт Ветров','Лига Пояса'],c:0,ex:'Макан входит в Кольцо INGRET — торгово-политическое объединение вокруг рынка КАТ.'},
+{d:'easy',q:'Чем Макан был «задворкой» до эпохи Династии Ветров?',o:['Аграрной страной пастухов','Военной базой','Горнодобывающей колонией','Морским портом'],c:0,ex:'До прихода торговцев Макан был аграрной страной семи родов пастухов.'},
+{d:'easy',q:'Сколько округов-родов делят власть в современном Макане?',o:['Семь','Девять','Три','Двенадцать'],c:0,ex:'Квота Обета Семи сохраняется: семь родовых округов.'},
+
+/* ---------- СТАНДАРТ ---------- */
+{d:'std',q:'Какую отрасль сделала Макан экономическим центром Династия Ветров?',o:['Ветряное машиностроение и экспорт энергии','Рудную добычу','Кораблестроение','Пищевую промышленность'],c:0,ex:'Династия поняла: серые холмы идеальны для башен-коллекторов. За поколение Макан стал экспортёром энергии и начал диктовать цены.'},
+{d:'std',q:'Что такое «Тихая война»?',o:['Восстание родов через отключение башен короны — без единого сражения','Тайный договор с соседями','Экономическая блокада Кольца','Гражданская война династий'],c:0,ex:'За три месяца не было ни одного боя, но все башни короны в долине отключились в одну ночь. Корона проснулась в темноте.'},
+{d:'std',q:'Что требовали маканские хозяева от гостей в древности вместо денег?',o:['Рассказ','Руду','Клятву верности','Зерно'],c:0,ex:'Устная история была валютой древнего Макана: гостей кормили до отвала, а взамен требовали рассказ.'},
+{d:'std',q:'Что означает «маканский стиль» в IZO-искусстве?',o:['Каждая работа обязана содержать элемент, придуманный без внешних референсов','Обязательное использование золотых красок','Только ветряные мотивы','Стиль подражания КАТ-рекламе'],c:0,ex:'Наследие Барьерной эпохи: правило «одного своего элемента». Экзаменаторы вычёркивают работы «слишком похожие на чужое».'},
+{d:'std',q:'Почему Макан два раза получал отказ на заявку в Кольцо INGRET?',o:['По регламенту кандидат должен был иметь береговую линию','Из-за войны с FINA','Из-за отсутствия валюты','Из-за позиции KATRIN'],c:0,ex:'Юмористический пункт протокола: «кандидат должен иметь береговую линию». Макан — внутренняя страна без морей. Пункт позже отменили как «устаревший».'},
+{d:'std',q:'Что экспортирует современный Макан?',o:['Энергию, точность и стиль','Ренту в сыром виде','Людей-мигрантов','Только зерно'],c:0,ex:'Три вещи: энергию (коллекторы Пояса), точность (плавильни) и стиль (IZO маканской школы). Людей Макан не экспортирует.'},
+{d:'std',q:'Как назвали самую короткую войну в истории Макана?',o:['Коровью','Пепельную','Тихую','Барьерную'],c:0,ex:'89 лет назад конфликт из-за коровы, переплывшей границу округов: 4 часа и завершился обедом. Корову вернули, округа помирились.'},
+{d:'std',q:'Как называют маканский аналитический отдел, первым предсказавший перелом курса ренты?',o:['«Семь Долины»','«Ветряной совет»','«Барьерный штаб»','«Королевские счётоводы»'],c:0,ex:'«Семь Долины» — по числу родов. Их прогноз перелома тренда ренты стал легендой Кольца.'},
+{d:'std',q:'Что случилось с последним королём Династии Ветров?',o:['Отрёкся и попросил на могиле написать «извиняюсь»','Бежал в BLECAVIA','Умер во время Тихой войны','Стал первым мэром Квартау'],c:0,ex:'Он отказался от титула и завещал одно слово на могиле: «извиняюсь». Надпись сохранилась — туристы ездят до сих пор.'},
+{d:'std',q:'Чем был Хартия Ветров?',o:['Документом, ограничивающим власть короны и вернувшим долину родам','Торговым договором с КАТ','Военным союзом семи родов','Реформой валюты'],c:0,ex:'Хартия Ветров — итог Тихой войны. Историки спорят, считать ли её первым конституционным актом Кольца.'},
+
+/* ---------- СЛОЖНЫЕ ----------'],
+{d:'hard',q:'Сколько лет длился спор семи родов за долину до Обета Семи?',o:['9 лет (на десятый приняли Обет)','3 года','40 лет','Один год'],c:0,ex:'Девять лет спора, на десятый — компромисс: долина общая, а спор — вечный, как традиция.'},
+{d:'hard',q:'Сколько голосов «против» было при Указе о Барьере?',o:['2 «против», 1 воздержался','Все «против»','Ни одного','5 «против»'],c:0,ex:'12 «за», 2 «против», 1 воздержался. Имя воздержавшегося старейшины позже стало названием улицы в Квартау.'},
+{d:'hard',q:'Сколько длилась Барьерная эпоха изоляции?',o:['130 лет','60 лет','400 лет','7 лет'],c:0,ex:'130 лет закрытых шлюзов. Вехи: 19 Б. — первая зима дефицита, 44 Б. — рождение стиля, 90 Б. — Великая тишина.'},
+{d:'hard',q:'Что такое «Великая тишина» Барьерной эпохи?',o:['Десять лет, когда над страной не пролетел ни один корабль','Запрет на музыку','Год без ветра','Парад молчания короны'],c:0,ex:'Годы 90–100 Б.: ни одного корабля в небе. Хронисты: «Небо принадлежит птицам. Наконец-то».'},
+{d:'hard',q:'Кто был первым, кто вошёл в Макан после падения Барьера?',o:['Торговый караван из КАТ','Военный флот FINA','Миссия PDA','Никто — до сих пор'],c:0,ex:'Первым вошёл караван из КАТ — с товаром и, что важнее, с новостями.'},
+{d:'hard',q:'Сколько примерно населения у современного Макана?',o:['7.1 млн','70 млн','700 тыс.','21 млн'],c:0,ex:'7.1 млн при среднем по Кольцу населении — и огромном влиянии на вкус через IZO-школу.'},
+{d:'hard',q:'Что случилось с пробой на «Тихом контуре» у маканских коллекционеров артефактов эпохи Барьера (шутка архива)?',o:['Ничего — это отсылка к другому архиву','Она сползла в угол и собралась в каплю','Она засверкала золотом','Она съела контейнер'],c:0,ex:'Тест на внимательность: «сползающая капля» — из хроники планеты Kiredfop Ger, не из истории Макана. Если ответил верно — ты действительно читаешь внимательно.'},
+
+/* ---------- ЭКСПРЕСС (запутанные) ----------'],
+{d:'exp',q:'Верны ли оба утверждения: 1) Обет Семи запрещает короне владеть долиной. 2) Династия Ветров была первой династией Макана?',o:['Первое верно, второе — нет','Оба верны','Оба неверны','Первое неверно, второе — верно'],c:0,ex:'Обет действительно запрещает владение долиной (потому и Первый Грех). Но Династия Ветров — вторая династия, а не первая.'},
+{d:'exp',q:'Расставь в правильном порядке: 1) Падение Барьера, 2) Рождение маканского стиля, 3) Указ о Барьере, 4) Великая тишина',o:['3 → 2 → 4 → 1','2 → 3 → 4 → 1','4 → 3 → 2 → 1','3 → 4 → 2 → 1'],c:0,ex:'Указ о Барьере (год 0) → стиль (44 Б.) → Великая тишина (90 Б.) → падение Барьера (130 Б.). Всё остальное — ловушки порядка.'},
+{d:'exp',q:'Какое утверждение о Кольце INGRET неверно для Макана?',o:['Макан получил отказ дважды по «береговому» пункту','Кризис ренты Макан встретил с резервами','Макан был принят единогласно','Макан присоединился первой же заявкой'],c:0,ex:'Неверно последнее: было два отказа и третья заявка. Приняли единогласно — но только после отмены «берегового» пункта.'},
+{d:'exp',q:'Соотнеси: «Тихая война» — А, «Барьерная эпоха» — Б, «Коровья война» — В. Какой итог у А?',o:['Хартия Ветров и возврат долины родам','Мост с PDA','Обед и возврат коровы','Открытие шлюзов'],c:0,ex:'А = Тихая война → Хартия Ветров. Б = изоляция 130 лет. В = та самая корова и обед. Не перепутай, на этом сыпятся даже сотрудники архива.'},
+{d:'exp',q:'Маканцы гордятся тем, что их страна… (выбери формулировку, точную по духу хроники):',o:['Не старается нравиться — старается быть нужен','Всегда была великой морской державой','Побеждает во всех войнах Кольца','Никогда не меняла гербы'],c:0,ex:'Дословно из обращения Председателя Совета Семи. Остальные — красивые, но не про Макан.'},
+];
+
+let examPool=[],answers=[],curIdx=0,started=false;
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function startExam(){
+  started=true;
+  document.getElementById('startRow').style.display='none';
+  document.getElementById('resultBox').classList.remove('show');
+  renderQuestions();
+}
+function restartExam(){
+  answers=[];renderQuestions();
+  document.getElementById('resultBox').classList.remove('show');
+}
+
+function renderQuestions(){
+  examPool=shuffle(QUESTIONS.slice());
+  answers=examPool.map(()=>null);
+  const area=document.getElementById('examArea');
+  area.innerHTML='';
+  examPool.forEach((q,i)=>area.appendChild(qCard(q,i)));
+  updateProgress();
+}
+
+function qCard(q,i){
+  const dLabel={easy:'ЛЕГКИЙ',std:'СТАНДАРТ',hard:'СЛОЖНЫЙ',exp:'ЭКСПРЕСС'};
+  const dCls={easy:'qd-easy',std:'qd-std',hard:'qd-hard',exp:'qd-exp'};
+  const card=document.createElement('div');
+  card.className='q-card';
+  card.innerHTML=`
+    <div class="q-top">
+      <span class="q-num">ВОПРОС ${String(i+1).padStart(2,'0')} / ${examPool.length}</span>
+      <span class="q-diff ${dCls[q.d]}">${dLabel[q.d]}</span>
+    </div>
+    <div class="q-text">${q.q}</div>
+    <div class="opts">
+      ${q.o.map((opt,oi)=>`<button class="opt" data-i="${i}" data-oi="${oi}">
+        <span class="key">${String.fromCharCode(1040+oi)}</span>
+        <span>${opt}</span>
+      </button>`).join('')}
+    </div>
+    <div class="expl" id="expl-${i}"></div>`;
+  card.querySelectorAll('.opt').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const oi=+btn.dataset.oi;
+      if(answers[i]!==null)return;
+      answers[i]=oi;
+      const opts=card.querySelectorAll('.opt');
+      opts.forEach((b,bi)=>{
+        b.disabled=true;
+        if(bi===q.c)b.classList.add('correct');
+        if(bi===oi&&oi!==q.c)b.classList.add('wrong');
+      });
+      const ex=document.getElementById('expl-'+i);
+      ex.className='expl show '+(oi===q.c?'good':'bad');
+      ex.innerHTML=(oi===q.c
+        ?'<b>✓ Верно!</b> '
+        :'<b>✗ Не так.</b> Правильный ответ: <b>'+q.o[q.c]+'</b>. ')+q.ex;
+      updateProgress();
+      if(answers.every(a=>a!==null))setTimeout(showResult,700);
+    });
+  });
+  return card;
+}
+
+function updateProgress(){
+  const done=answers.filter(a=>a!==null).length;
+  const ok=answers.filter((a,i)=>a!==null&&a===examPool[i].c).length;
+  document.getElementById('progFill').style.width=(done/examPool.length*100)+'%';
+  document.getElementById('progNum').textContent=done+'/'+examPool.length;
+  document.getElementById('progOk').textContent=ok;
+}
+
+function showResult(){
+  const ok=answers.filter((a,i)=>a===examPool[i].c).length;
+  const pct=Math.round(ok/examPool.length*100);
+  document.getElementById('scorePct').textContent=pct+'%';
+  const arc=document.getElementById('ringArc');
+  arc.style.strokeDashoffset=(502.6*(1-pct/100))+'px';
+  let grade,note;
+  if(pct>=90){grade='🏛 МАСТЕР МАКАНА';note='Академия Ветров снимает шляпу. Ты знаешь историю страны лучше половины её граждан — а возможно, и лучше некоторых летописцев.'}
+  else if(pct>=70){grade='📜 ЛЕТОПИСЕЦ';note='Прочный результат. Основные эпохи усвоены — остались детали дат и ловушки экспресс-блока. Перечитай главу III.'}
+  else if(pct>=50){grade='🔥 СТАЖЁР ПОЯСА';note='База есть, но хроника местами путается. Совет: перечитай главы II и IV — они чаще всего попадаются в вопросах.'}
+  else{grade='🌱 ПЕРВЫЙ КОСТЁР';note='Ты только встал у начала пути — как те семь родов десять лет назад. Начни с пролога и Обета Семи, потом снова.'}
+  document.getElementById('gradeTitle').textContent=grade;
+  document.getElementById('gradeNote').textContent=note;
+  /* разбор */
+  const rb=document.getElementById('reviewBox');
+  rb.innerHTML='<div style="font-family:Orbitron;font-size:14px;margin-bottom:10px;color:var(--violet)">РАЗБОР ОТВЕТОВ</div>';
+  examPool.forEach((q,i)=>{
+    const okA=answers[i]===q.c;
+    rb.innerHTML+=`<div class="review-item ${okA?'ok':'no'}">
+      <div class="rq">${i+1}. ${q.q}</div>
+      <div class="ra">${okA?'<b>✓ Верно</b> — ':'<b class="w">✗ Твой ответ: '+ (answers[i]!==null?q.o[answers[i]]:'—') +'</b>. Верно: <b>'+q.o[q.c]+'</b>. '}${q.ex}</div>
+    </div>`;
+  });
+  document.getElementById('resultBox').classList.add('show');
+  document.getElementById('resultBox').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* табы сложности */
+document.getElementById('diffTabs').addEventListener('click',e=>{
+  const b=e.target.closest('.dtab');if(!b)return;
+  document.querySelectorAll('.dtab').forEach(t=>t.classList.remove('on'));
+  b.classList.add('on');
+  const d=b.dataset.d;
+  /* мягко: перезапускаем экзамен с отфильтрованным пулом */
+  const pool=d==='all'?QUESTIONS:QUESTIONS.filter(q=>q.d===d);
+  examPool=shuffle(pool.slice());
+  answers=examPool.map(()=>null);
+  const area=document.getElementById('examArea');area.innerHTML='';
+  examPool.forEach((q,i)=>area.appendChild(qCard(q,i)));
+  document.getElementById('resultBox').classList.remove('show');
+  document.getElementById('startRow').style.display='none';
+  updateProgress();
+});
+
+/* первичная инициализация: показываем вопросы сразу после «Начать» */
+renderQuestions();
+document.getElementById('startRow').addEventListener('click',()=>startExam());
+</script>
+</body>
+</html>
